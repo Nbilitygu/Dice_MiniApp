@@ -1,0 +1,216 @@
+/* pages/history/history.wxss */
+.container {
+  padding: 30rpx;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.clear-btn {
+  font-size: 28rpx;
+  color: var(--gold);
+  padding: 10rpx 20rpx;
+}
+
+.history-list {
+  width: 100%;
+  height: 100%;
+}
+
+.history-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.time {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  width: 150rpx;
+}
+
+.result {
+  display: flex;
+  gap: 20rpx;
+}
+
+.mini-dice {
+  width: 50rpx;
+  height: 50rpx;
+  background: #f0f0f0;
+  color: #d32f2f;
+  border-radius: 8rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 30rpx;
+}
+
+.total {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--gold);
+  width: 150rpx;
+  text-align: right;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 200rpx;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* PowerUp Button */
+.powerup-btn {
+  position: fixed;
+  right: 30rpx;
+  bottom: 50rpx;
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10rpx 20rpx rgba(255, 215, 0, 0.3);
+  z-index: 100;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.powerup-btn text {
+  font-size: 40rpx;
+}
+
+.powerup-text {
+  font-size: 20rpx;
+  font-weight: bold;
+  color: #8B4500;
+  margin-top: 4rpx;
+}
+
+/* PowerUp Dialog */
+.powerup-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.powerup-dialog {
+  width: 600rpx;
+  background: #2a2a2a;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  border: 2rpx solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dialog-title {
+  font-size: 36rpx;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.dialog-content {
+  font-size: 32rpx;
+  color: #fff;
+  margin-bottom: 60rpx;
+  display: flex;
+  align-items: center;
+}
+
+.count-value {
+  font-size: 48rpx;
+  color: var(--gold);
+  font-weight: bold;
+  margin-left: 20rpx;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 30rpx;
+  width: 100%;
+}
+
+.dialog-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.share-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.use-btn {
+  background: var(--gold);
+  color: #3e2723;
+  border: none;
+}
+
+.use-btn:active {
+  opacity: 0.9;
+}
+
+/* Custom Toast */
+.custom-toast {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 20rpx 40rpx;
+  border-radius: 40rpx;
+  z-index: 9999;
+  border: 1rpx solid var(--gold);
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.5);
+  animation: fadeInOut 2.5s ease-in-out forwards;
+}
+
+.custom-toast text {
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -20rpx); }
+  10% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -20rpx); }
+}

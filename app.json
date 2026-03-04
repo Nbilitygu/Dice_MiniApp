@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/history/history"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0A174E",
+    "navigationBarTitleText": "聚会摇色盅",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0A174E"
+  },
+  "sitemapLocation": "sitemap.json"
+}

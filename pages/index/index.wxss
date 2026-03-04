@@ -1,0 +1,597 @@
+/** pages/index/index.wxss **/
+
+/* Container */
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Deep Radial Gradient for Studio Background */
+  background: radial-gradient(circle at center, #263238 0%, #102027 100%);
+  overflow: hidden;
+}/* Game Area */
+.game-area {
+  position: relative;
+  width: 100%;
+  flex: 1; /* Take up all remaining space */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 3000px; /* Increased to minimize perspective distortion on cup movement */
+}
+
+/* Tray (New) */
+.tray {
+  position: absolute;
+  width: 500rpx; /* Matches ~140mm spec relative to cup */
+  height: 500rpx;
+  /* Dark Wood Base with Concave Center */
+  background: radial-gradient(circle, #3E2723 60%, #4E342E 62%, #2d1e1b 65%, #5D4037 100%);
+  border-radius: 50%;
+  /* Adjusted rotation to 50deg for natural perspective */
+  /* Moved down by 20% height (~100rpx) */
+  transform: translateY(100rpx) rotateX(50deg) translateZ(0);
+  box-shadow: 
+    0 30rpx 60rpx rgba(0,0,0,0.6), /* Deep contact shadow */
+    0 0 0 10rpx #8D6E63; /* Wood rim */
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+/* Tip Text */
+.tip-text {
+  position: absolute;
+  bottom: 50rpx;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 28rpx;
+  letter-spacing: 2rpx;
+  animation: pulse 2s infinite;
+  z-index: 50;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+/* Dice Board - Sits INSIDE tray now */
+.dice-board {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0; left: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+/* Dice Wrapper - Positions the cube on the board */
+.dice-wrapper {
+  position: absolute;
+  width: 72rpx; /* Reduced by 20% from 90rpx */
+  height: 72rpx;
+  transform-style: preserve-3d;
+  transition: all 0.5s ease-out;
+}
+
+/* The Cube Itself */
+.dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  /* Lift it up so it sits ON the board (half height 36rpx) */
+  /* Reset rotateX to 0deg for natural flat lie */
+  transform: translateZ(36rpx) rotateX(0deg); 
+  /* Add background as core filler to prevent see-through */
+  background-color: #cccccc; /* Dark grey to mimic shadow */
+  border-radius: 30rpx;
+}
+
+/* Inner Fillers to prevent hollow look */
+.inner {
+  position: absolute;
+  top: 7.5%; left: 7.5%;
+  width: 85%;
+  height: 85%;
+  background-color: #cccccc; /* Darker to prevent white lines */
+  /* Reduced scale to prevent bleeding through edges */
+  /* Removed transform: scale(0.8) to avoid conflict with rotations */
+  border-radius: 20rpx; /* Small radius for inner block to blend */
+  /* Removed shadow to prevent dark lines at seams */
+  box-shadow: none; 
+}
+
+.inner.x { transform: rotateY(90deg); }
+.inner.y { transform: rotateX(90deg); }
+.inner.z { transform: translateZ(0); }
+
+/* Cube Faces */
+.face {
+  position: absolute;
+  /* Width slightly larger than wrapper (72) to create overlap at corners */
+  width: 72rpx; 
+  height: 72rpx;
+  background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%); /* Default darker for sides */
+  /* Remove border to fix 'paper' look, rely on shading */
+  border: none; 
+  box-sizing: border-box;
+  /* Increased border radius for softer, realistic dice corners */
+  border-radius: 30rpx; 
+  backface-visibility: visible; /* Ensure we see it from all angles */
+  /* Use inset shadow for edge definition instead of border */
+  box-shadow: none;
+}
+
+/* Face Transforms - Size is ~72rpx, translateZ should be ~36rpx. 
+   Using 35rpx to pull faces in slightly for tighter seams */
+.face.top    { transform: rotateX(0deg) translateZ(36rpx); background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%); /* Top Highlight */ }
+.face.bottom { transform: rotateX(180deg) translateZ(36rpx); background: #d0d0d0; }
+.face.front  { transform: rotateX(-90deg) translateZ(36rpx); }
+.face.back   { transform: rotateX(90deg) translateZ(36rpx); }
+.face.left   { transform: rotateY(-90deg) translateZ(36rpx); }
+.face.right  { transform: rotateY(90deg) translateZ(36rpx); }
+
+/* Dots Container on Top Face */
+.dot-container {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 8rpx; /* Balanced padding */
+  box-sizing: border-box;
+}
+
+.dot {
+  /* Default Blue for 2, 3, 5, 6 */
+  background: radial-gradient(circle at 30% 30%, #448AFF, #0001C5); /* Updated Blue to #0001C5 */
+  border-radius: 50%;
+  width: 14rpx; /* Small for 6 */
+  height: 14rpx;
+  align-self: center;
+  justify-self: center;
+  box-shadow: inset 1rpx 1rpx 2rpx rgba(0,0,0,0.3);
+}
+
+/* Color Overrides based on Face Value */
+/* 1 and 4 are Red */
+.face[data-value="1"] .dot,
+.face[data-value="4"] .dot {
+  background: radial-gradient(circle at 30% 30%, #ff5252, #DA0304); /* Updated Red */
+}
+
+/* Dot Positioning Logic based on data-value (Corrected) */
+/* 1 - Large Center Dot */
+.face[data-value="1"] .dot:nth-child(1) { 
+    grid-area: 2 / 2; 
+    width: 40rpx; 
+    height: 40rpx; 
+}
+
+/* 2 - Diagonal (Blue) - Large */
+.face[data-value="2"] .dot {
+    width: 24rpx;
+    height: 24rpx;
+}
+.face[data-value="2"] .dot:nth-child(1) { grid-area: 1 / 1; }
+.face[data-value="2"] .dot:nth-child(2) { grid-area: 3 / 3; }
+
+/* 3 - Diagonal (Blue) - Medium Large */
+.face[data-value="3"] .dot {
+    width: 18rpx;
+    height: 18rpx;
+}
+.face[data-value="3"] .dot:nth-child(1) { grid-area: 1 / 1; }
+.face[data-value="3"] .dot:nth-child(2) { grid-area: 2 / 2; }
+.face[data-value="3"] .dot:nth-child(3) { grid-area: 3 / 3; }
+
+/* 4 - Corners (Red) - Medium */
+.face[data-value="4"] .dot {
+    width: 21rpx;
+    height: 21rpx;
+}
+.face[data-value="4"] .dot:nth-child(1) { grid-area: 1 / 1; }
+.face[data-value="4"] .dot:nth-child(2) { grid-area: 1 / 3; }
+.face[data-value="4"] .dot:nth-child(3) { grid-area: 3 / 1; }
+.face[data-value="4"] .dot:nth-child(4) { grid-area: 3 / 3; }
+
+/* 5 - Corners + Center (Blue) - Medium */
+.face[data-value="5"] .dot {
+    width: 18rpx;
+    height: 18rpx;
+}
+.face[data-value="5"] .dot:nth-child(1) { grid-area: 1 / 1; }
+.face[data-value="5"] .dot:nth-child(2) { grid-area: 1 / 3; }
+.face[data-value="5"] .dot:nth-child(3) { grid-area: 2 / 2; }
+.face[data-value="5"] .dot:nth-child(4) { grid-area: 3 / 1; }
+.face[data-value="5"] .dot:nth-child(5) { grid-area: 3 / 3; }
+
+/* 6 - Standard Two Rows (Vertical) (Blue) - Small (Default 16rpx) */
+.face[data-value="6"] .dot {
+    width: 16rpx;
+    height: 16rpx;
+}
+/* Col 1 */
+.face[data-value="6"] .dot:nth-child(1) { grid-area: 1 / 1; }
+.face[data-value="6"] .dot:nth-child(2) { grid-area: 2 / 1; }
+.face[data-value="6"] .dot:nth-child(3) { grid-area: 3 / 1; }
+/* Col 2 */
+.face[data-value="6"] .dot:nth-child(4) { grid-area: 1 / 3; }
+.face[data-value="6"] .dot:nth-child(5) { grid-area: 2 / 3; }
+.face[data-value="6"] .dot:nth-child(6) { grid-area: 3 / 3; }
+
+
+/* Cup Container - Needs to align with Tray */
+.cup-container {
+  position: absolute;
+  z-index: 20;
+  /* Removed default transition to prevent jitter during drag */
+  /* transition: transform 0.1s linear; */
+  display: flex;
+  justify-content: center;
+  /* Align cup rotation with tray (0deg) and position covering dice */
+  /* Move it slightly closer to camera (translateZ) to ensure it covers dice */
+  transform-origin: center bottom;
+  /* Fixed rotation at 0deg to prevent deformation */
+  /* Sync with tray translateY (100rpx) but offset up slightly to sit on top */
+  transform: rotateX(0deg) translateY(60rpx) translateZ(80rpx);
+  /* Drop shadow for the complex shape */
+  filter: drop-shadow(0 30rpx 30rpx rgba(0,0,0,0.6));
+}
+
+/* Animating state for smooth transitions (snap back / auto open) */
+.cup-animating {
+  transition: transform 0.3s ease-out;
+}
+
+/* Cup Wrapper - Defines the overall size */
+.cup-wrapper {
+  /* Dimensions based on spec: Enlarged to cover tray */
+  width: 550rpx; 
+  height: 600rpx;
+  position: relative;
+  /* Ensure children can use 3D positioning if needed */
+  transform-style: preserve-3d;
+}
+
+/* Solid Lid - The Top */
+.cup-opening {
+  position: absolute;
+  top: -20rpx; /* Shift up to sit on top */
+  left: 2%; /* Center the lid relative to cup body (96% width) */
+  width: 96%; 
+  height: 80rpx; /* Ellipse height */
+  /* Convex Lid Gradient (Light Center -> Dark Edge) */
+  background: radial-gradient(circle at 30% 30%, #64B5F6 0%, #1E88E5 40%, #0D47A1 100%);
+  border-radius: 50%;
+  z-index: 10;
+  box-shadow: 
+    0 5rpx 10rpx rgba(0,0,0,0.3), /* Drop shadow on body */
+    inset 0 2rpx 5rpx rgba(255,255,255,0.4); /* Top highlight */
+  border: 4rpx solid #1565C0; /* Rim thickness */
+  box-sizing: border-box;
+}
+
+/* Remove Inner Shadow div since it's now solid */
+.cup-inner-shadow {
+  display: none;
+}
+
+/* Main Shape Container */
+.cup-main-shape {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* Blue Metal Gradient */
+  background: 
+    /* Anti-slip Texture (Middle section) */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0%,
+      transparent 45%,
+      rgba(0,0,0,0.2) 45.5%, /* Groove */
+      transparent 46%,
+      transparent 54%,
+      rgba(0,0,0,0.2) 54.5%, /* Groove */
+      transparent 55%,
+      transparent 100%
+    ),
+    /* Main Material */
+    linear-gradient(90deg, #012B5B 0%, #0D47A1 20%, #42A5F5 45%, #64B5F6 50%, #42A5F5 55%, #0D47A1 80%, #012B5B 100%);
+    
+  z-index: 5;
+  /* Glossy Highlight */
+  box-shadow: inset 0 0 20rpx rgba(255,255,255,0.2);
+  
+  /* SVG Mask for Smooth Hourglass Shape and DEEPER Curved Bottom 
+     Top: 96% width
+     Middle: 100% width
+     Bottom: 90% width
+     Bottom Curve: Q 50,115 (Deeper convex)
+  */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2,0 Q0,25 0,50 Q0,80 5,90 Q 50,115 95,90 Q100,80 100,50 Q100,25 98,0 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2,0 Q0,25 0,50 Q0,80 5,90 Q 50,115 95,90 Q100,80 100,50 Q100,25 98,0 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Metal Rim Accent at Waist - Removed as per new smooth design */
+.cup-rim-accent {
+  display: none;
+}
+
+/* Animations */
+.shaking {
+  /* Rigid shake without scale/squash */
+  animation: shakeCup 0.6s ease-in-out infinite;
+}
+
+.open {
+  /* Lift UP vertically with NO rotation changes to preserve cylindrical shape */
+  /* Explicitly enforce rotateX(0deg) to lock shape */
+  /* Limit lift height to avoid UI collision */
+  transform: translateY(-400rpx) rotateX(0deg) translateZ(80rpx) !important;
+  opacity: 1; 
+}
+
+@keyframes shakeCup {
+  /* Ensure rotateX stays 0deg throughout shake to maintain shape */
+  /* Oscillate around new base Y (60rpx) */
+  0% { transform: rotateX(0deg) translateY(60rpx) translateZ(80rpx) translateX(0); }
+  25% { transform: rotateX(0deg) translateY(60rpx) translateZ(80rpx) translateX(-20rpx) rotateZ(-5deg); }
+  50% { transform: rotateX(0deg) translateY(60rpx) translateZ(80rpx) translateX(20rpx) rotateZ(5deg); }
+  75% { transform: rotateX(0deg) translateY(60rpx) translateZ(80rpx) translateX(-20rpx) rotateZ(-5deg); }
+  100% { transform: rotateX(0deg) translateY(60rpx) translateZ(80rpx) translateX(0); }
+}
+
+/* Guide Animation */
+.guide-container {
+  position: absolute;
+  top: -80rpx; /* Closer to the cup */
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  animation: slideFade 2s infinite ease-in-out;
+}
+
+/* CSS Chevron Up */
+.guide-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  border-top: 4rpx solid #ffffff;
+  border-left: 4rpx solid #ffffff;
+  transform: rotate(45deg);
+  margin-bottom: 8rpx;
+  opacity: 0.9;
+  box-shadow: -2rpx -2rpx 4rpx rgba(0,0,0,0.1); /* Subtle shadow for depth */
+}
+
+.guide-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.4);
+  font-weight: 300; /* Lighter font */
+  opacity: 0.9;
+}
+
+@keyframes slideFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20rpx);
+  }
+}
+
+/* Top Bar Controls */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 40rpx 40rpx 20rpx 40rpx; /* Top padding for status bar area */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-sizing: border-box;
+  /* background: linear-gradient(to bottom, rgba(10,23,78, 0.9), transparent); */
+}
+
+/* Dice Selector in Top Bar */
+.dice-selector {
+  display: flex;
+  align-items: center;
+}
+
+.selector-controls {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: var(--bg-dark-overlay);
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid var(--border-gold);
+}
+
+.count-display {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: white;
+  width: 30rpx;
+  text-align: center;
+}
+
+.btn-circle {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--gold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.btn-circle:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Auto Open Toggle */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  background: var(--bg-dark-overlay);
+  padding: 8rpx 16rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid var(--border-gold);
+}
+
+.toggle-label {
+  font-size: 24rpx;
+  color: var(--gold);
+}
+
+/* History Button in Top Bar (Replaced by Share) */
+.btn-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dark-overlay);
+  padding: 8rpx 20rpx; /* Match other top controls */
+  border-radius: 30rpx;
+  border: 1rpx solid var(--border-gold);
+  color: var(--gold);
+  font-size: 28rpx;
+  line-height: normal;
+  margin: 0;
+  width: auto;
+  font-weight: normal;
+}
+
+.btn-share:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* History Round Button (Bottom) */
+.btn-history-round {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: var(--bg-dark-overlay);
+  border: 1rpx solid var(--border-gold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40rpx;
+  color: var(--gold);
+  
+  /* Absolute Positioning within .shake-wrapper */
+  position: absolute;
+  right: 40rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.btn-history-round:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.shake-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120rpx; /* Ensure enough height for buttons */
+}
+
+/* Bottom Controls */
+.bottom-controls {
+  position: absolute;
+  bottom: 80rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.shake-hint {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+}
+
+.btn-close {
+  /* Position above the shake button */
+  width: auto;
+  padding: 15rpx 30rpx;
+  height: auto;
+  border-radius: 40rpx;
+  background: rgba(0, 0, 0, 0.4); /* Darker background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10rpx;
+  color: var(--gold);
+  font-size: 28rpx;
+  border: 1rpx solid var(--border-gold);
+  margin-bottom: 20rpx; /* Space between this and shake button */
+  /* Remove absolute positioning */
+  position: static; 
+}
+
+.reset-icon {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.btn-shake {
+  background: linear-gradient(135deg, var(--gold), var(--gold-highlight));
+  color: #3E2723;
+  width: 400rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  font-size: 40rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 10rpx 20rpx rgba(255, 160, 0, 0.4),
+    inset 0 2rpx 5rpx rgba(255,255,255,0.5);
+  border: none;
+}
+
+.btn-shake:active {
+  transform: scale(0.96);
+  box-shadow: 0 5rpx 10rpx rgba(255, 160, 0, 0.4);
+}

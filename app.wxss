@@ -1,0 +1,29 @@
+/**app.wxss**/
+page {
+  /* CSS Variables */
+  --primary-bg: #0A174E;
+  --text-white: #ffffff;
+  --gold: #FFD700;
+  --gold-highlight: #FFA000;
+  --bg-dark-overlay: rgba(0, 0, 0, 0.4);
+  --border-gold: rgba(255, 215, 0, 0.2);
+  --border-white: rgba(255, 255, 255, 0.2);
+
+  background-color: var(--primary-bg);
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei',
+    sans-serif;
+  color: var(--text-white);
+  box-sizing: border-box;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  box-sizing: border-box;
+}

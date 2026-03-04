@@ -1,0 +1,120 @@
+<view class="container">
+  
+  <!-- Top Bar Controls (Settings & History) -->
+  <view class="top-bar">
+      <!-- Dice Count Selector -->
+      <view class="dice-selector">
+        <view class="selector-controls">
+            <view class="btn-circle" bindtap="decreaseDice">-</view>
+            <view class="count-display">{{diceCount}}</view>
+            <view class="btn-circle" bindtap="increaseDice">+</view>
+        </view>
+    </view>
+    
+    <!-- Auto Open Toggle -->
+    <view class="toggle-container" bindtap="toggleAutoOpen">
+        <text class="toggle-label">自动开</text>
+        <switch checked="{{autoOpen}}" color="#FFD700" style="transform: scale(0.7);" disabled />
+    </view>
+    
+    <!-- Share Button -->
+    <button class="btn-share" open-type="share">邀请好友</button>
+  </view>
+
+  <!-- Game Area -->
+  <view class="game-area">
+    
+    <!-- Tray -->
+    <view class="tray">
+        <!-- Dice Results (Inside Tray) -->
+        <view class="dice-board">
+            <block wx:for="{{diceList}}" wx:key="index">
+                <!-- Wrapper for positioning -->
+                <view class="dice-wrapper" 
+                      style="transform: translate3d({{item.x}}rpx, {{item.y}}rpx, 0) rotateZ({{item.angle}}deg);">
+                    <!-- The 3D Cube -->
+                    <view class="dice-cube">
+                        <!-- Inner Fillers for Solid Look -->
+                        <view class="inner x"></view>
+                        <view class="inner y"></view>
+                        <view class="inner z"></view>
+                        
+                        <!-- Faces -->
+                        <view class="face top" data-value="{{item.faceValues.top}}">
+                            <view class="dot-container">
+                                <block wx:for="{{item.dots.top}}" wx:key="*this"><view class="dot"></view></block>
+                            </view>
+                        </view>
+                        <view class="face bottom" data-value="{{item.faceValues.bottom}}">
+                             <view class="dot-container">
+                                <block wx:for="{{item.dots.bottom}}" wx:key="*this"><view class="dot"></view></block>
+                            </view>
+                        </view>
+                        <view class="face front" data-value="{{item.faceValues.front}}">
+                             <view class="dot-container">
+                                <block wx:for="{{item.dots.front}}" wx:key="*this"><view class="dot"></view></block>
+                            </view>
+                        </view>
+                        <view class="face back" data-value="{{item.faceValues.back}}">
+                             <view class="dot-container">
+                                <block wx:for="{{item.dots.back}}" wx:key="*this"><view class="dot"></view></block>
+                            </view>
+                        </view>
+                        <view class="face left" data-value="{{item.faceValues.left}}">
+                             <view class="dot-container">
+                                <block wx:for="{{item.dots.left}}" wx:key="*this"><view class="dot"></view></block>
+                            </view>
+                        </view>
+                        <view class="face right" data-value="{{item.faceValues.right}}">
+                             <view class="dot-container">
+                                <block wx:for="{{item.dots.right}}" wx:key="*this"><view class="dot"></view></block>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+
+    <!-- The Cup (Sits on Tray) -->
+    <view class="cup-container {{shaking ? 'shaking' : ''}} {{isOpen ? 'open' : ''}} {{isAnimating ? 'cup-animating' : ''}}" 
+          bindtouchstart="touchStart" catch:touchmove="touchMove" bindtouchend="touchEnd"
+          style="transform: rotateX(0deg) translateY(calc(60rpx + {{cupY}}rpx)) translateZ(80rpx);">
+      <view class="cup-wrapper">
+        <!-- Hollow Opening (Dark Inside) -->
+        <view class="cup-opening">
+            <view class="cup-inner-shadow"></view>
+        </view>
+        
+        <!-- Cup Structure (Hourglass / Waisted Shape) -->
+        <view class="cup-main-shape"></view>
+
+        <!-- Metal Rim Detail -->
+        <view class="cup-rim-accent"></view>
+        
+        <!-- Newbie Guide -->
+        <view class="guide-container" wx:if="{{showGuide}}">
+            <view class="guide-arrow"></view>
+            <view class="guide-text">向上滑开</view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- Bottom Controls (Main Action) -->
+  <view class="bottom-controls">
+    <!-- Close Cup Button (Manual Mode Only) -->
+    <view class="btn-close" bindtap="closeCup" wx:if="{{!autoOpen && isCupOpen}}">
+        <text class="reset-icon">↻</text> 盖回色盅
+    </view>
+
+    <!-- Shake Action Area -->
+    <view class="shake-wrapper">
+        <button class="btn btn-shake" bindtap="shake">摇一摇</button>
+        <view class="btn-history-round" bindtap="goToHistory">📜</view>
+    </view>
+    
+    <view class="shake-hint">摇晃手机可触发摇一摇</view>
+  </view>
+</view>

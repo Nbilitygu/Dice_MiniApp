@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="header">
+    <text class="title">最近记录</text>
+    <view class="clear-btn" bindtap="clearHistory" wx:if="{{history.length > 0}}">清除</view>
+  </view>
+
+  <scroll-view scroll-y class="history-list">
+    <block wx:if="{{history.length === 0}}">
+      <view class="empty-state">暂无记录</view>
+    </block>
+    
+    <block wx:else>
+      <view class="history-item" wx:for="{{history}}" wx:key="index">
+        <view class="time">{{item.time}}</view>
+        <view class="result">
+          <view class="mini-dice" wx:for="{{item.result}}" wx:for-item="dice" wx:key="*this">{{dice}}</view>
+        </view>
+        <view class="total">总点数: {{item.total}}</view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- PowerUp Button -->
+  <view class="powerup-btn" bindtap="showPowerUpDialog">
+    <text>💪</text>
+    <text class="powerup-text">变强</text>
+  </view>
+
+  <!-- PowerUp Dialog -->
+  <view class="powerup-mask" wx:if="{{showPowerUp}}" bindtap="hidePowerUpDialog">
+    <view class="powerup-dialog" catchtap="return">
+      <view class="dialog-title">分享好友可以获得变强次数</view>
+      <view class="dialog-content">
+        <text>当前可用次数：</text>
+        <text class="count-value">{{todayRemainingCount}}</text>
+      </view>
+      <view class="dialog-actions">
+        <button class="dialog-btn share-btn" open-type="share">立即分享</button>
+        <button class="dialog-btn use-btn" bindtap="usePowerUp">马上使用</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Custom Toast (Top) -->
+  <view class="custom-toast" wx:if="{{showCustomToast}}">
+    <text>{{customToastText}}</text>
+  </view>
+</view>
